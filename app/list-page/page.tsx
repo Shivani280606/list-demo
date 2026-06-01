@@ -18,31 +18,49 @@ export default function ListPage() {
   };
 
   return (
-    <main style={{ padding: "20px" }}>
-      <h1>My List</h1>
+    <main className="container">
+      <div className="card">
+        <h1>Task Manager</h1>
 
-      <input
-        type="text"
-        placeholder="Enter an item"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-      />
+        <div className="input-group">
+          <input
+            type="text"
+            placeholder="Enter a new task..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                addItem();
+              }
+            }}
+          />
 
-      <button onClick={addItem}>Add</button>
+          <button className="add-btn" onClick={addItem}>
+            ➕ Add
+          </button>
+        </div>
 
-      <ul>
-        {items.map((item, index) => (
-          <li key={index}>
-            {item}
-            <button
-              onClick={() => deleteItem(index)}
-              style={{ marginLeft: "10px" }}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
+        <ul className="list">
+          {items.length === 0 ? (
+            <p className="empty-message">
+              🚀 Add your first task to get started!
+            </p>
+          ) : (
+            items.map((item, index) => (
+              <li key={index} className="list-item">
+                <span>{item}</span>
+
+                <button
+                  className="delete-btn"
+                  onClick={() => deleteItem(index)}
+                >
+                  🗑️
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
     </main>
   );
 }
