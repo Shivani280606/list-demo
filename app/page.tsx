@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main>
+    <main className="home-page">
       <h1>Home Page</h1>
 
-      <Link href="/list-page">
+      <a href="/list-page" className="home-link">
         Go to List Page
-      </Link>
+      </a>
     </main>
   );
 }
